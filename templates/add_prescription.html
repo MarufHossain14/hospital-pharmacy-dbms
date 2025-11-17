@@ -1,0 +1,69 @@
+<!-- templates/add_prescription.html -->
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Add New Prescription</h2>
+<p class="text-muted">Create a new prescription for a patient and link it to a doctor and medication.</p>
+
+<form method="post" class="row g-3">
+
+  <div class="col-md-4">
+    <label for="patient_id" class="form-label">Patient</label>
+    <select id="patient_id" name="patient_id" class="form-select" required>
+      <option value="" disabled selected>Select a patient</option>
+      {% for p in patients %}
+        <option value="{{ p.patient_id }}">{{ p.full_name }} (ID: {{ p.patient_id }})</option>
+      {% endfor %}
+    </select>
+  </div>
+
+  <div class="col-md-4">
+    <label for="doctor_id" class="form-label">Doctor</label>
+    <select id="doctor_id" name="doctor_id" class="form-select" required>
+      <option value="" disabled selected>Select a doctor</option>
+      {% for d in doctors %}
+        <option value="{{ d.doctor_id }}">{{ d.full_name }} (ID: {{ d.doctor_id }})</option>
+      {% endfor %}
+    </select>
+  </div>
+
+  <div class="col-md-4">
+    <label for="issue_date" class="form-label">Issue Date</label>
+    <input type="date" id="issue_date" name="issue_date" class="form-control">
+    <div class="form-text">Leave empty to use today's date.</div>
+  </div>
+
+  <div class="col-md-6">
+    <label for="medication_id" class="form-label">Medication</label>
+    <select id="medication_id" name="medication_id" class="form-select" required>
+      <option value="" disabled selected>Select a medication</option>
+      {% for m in medications %}
+        <option value="{{ m.medication_id }}">{{ m.label }}</option>
+      {% endfor %}
+    </select>
+  </div>
+
+  <div class="col-md-3">
+    <label for="quantity" class="form-label">Quantity</label>
+    <input type="number" id="quantity" name="quantity" class="form-control" required min="1" value="30">
+  </div>
+
+  <div class="col-md-12">
+    <label for="dosage_instructions" class="form-label">Dosage Instructions</label>
+    <input type="text" id="dosage_instructions" name="dosage_instructions"
+           class="form-control" placeholder="e.g., 1 tablet twice daily" required>
+  </div>
+
+  <div class="col-md-12">
+    <label for="notes" class="form-label">Notes (optional)</label>
+    <textarea id="notes" name="notes" class="form-control" rows="2"
+              placeholder="Additional notes about the prescription"></textarea>
+  </div>
+
+  <div class="col-12">
+    <button type="submit" class="btn btn-primary">Save Prescription</button>
+    <a href="{{ url_for('list_patients') }}" class="btn btn-secondary">Cancel</a>
+  </div>
+
+</form>
+{% endblock %}

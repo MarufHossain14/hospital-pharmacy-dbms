@@ -1,0 +1,59 @@
+<!-- templates/reports.html -->
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Reports & Analytics</h2>
+<p class="text-muted">Summary reports generated from the hospital–pharmacy database.</p>
+
+<div class="row">
+  <div class="col-md-6">
+    <h4>Top Prescribed Medications</h4>
+    <p class="text-muted">Based on number of prescription items.</p>
+    <table class="table table-sm table-bordered align-middle">
+      <thead class="table-light">
+        <tr>
+          <th>#</th>
+          <th>Medication</th>
+          <th>Form</th>
+          <th>Strength</th>
+          <th>Times Prescribed</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for m in top_meds %}
+          <tr>
+            <td>{{ loop.index }}</td>
+            <td>{{ m.generic_name }}</td>
+            <td>{{ m.form }}</td>
+            <td>{{ m.strength }}</td>
+            <td>{{ m.times_prescribed }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <div class="col-md-6">
+    <h4>Doctor Workload</h4>
+    <p class="text-muted">Number of prescriptions issued by each doctor.</p>
+    <table class="table table-sm table-bordered align-middle">
+      <thead class="table-light">
+        <tr>
+          <th>Doctor</th>
+          <th>Specialization</th>
+          <th>Prescription Count</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for d in doctor_workload %}
+          <tr>
+            <td>{{ d.doctor_name }}</td>
+            <td>{{ d.specialization }}</td>
+            <td>{{ d.prescription_count }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

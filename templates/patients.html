@@ -1,0 +1,34 @@
+<!-- templates/patients.html -->
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Patients</h2>
+<p class="text-muted">List of registered patients in the Hospital–Pharmacy DBMS.</p>
+
+<table class="table table-striped table-bordered align-middle">
+  <thead class="table-light">
+    <tr>
+      <th>ID</th>
+      <th>Full Name</th>
+      <th>DOB</th>
+      <th>Phone</th>
+      <th>Details</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for p in patients %}
+      <tr>
+        <td>{{ p.patient_id }}</td>
+        <td>{{ p.full_name }}</td>
+        <td>{{ p.dob }}</td>
+        <td>{{ p.phone }}</td>
+        <td>
+          <a href="{{ url_for('patient_detail', patient_id=p.patient_id) }}" class="btn btn-sm btn-primary">
+            View
+          </a>
+        </td>
+      </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}
